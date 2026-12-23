@@ -1,0 +1,18 @@
+# build outputs
+*.o
+*.a
+*.out
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+Makefile
+*.pro.user*
+frame.jpg
+arm_server_demo
+arm_client_demo
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
