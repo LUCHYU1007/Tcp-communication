@@ -1,5 +1,5 @@
 /*
- * demo/main.c —— PC 端联调用示例（不需要 FS4412 开发板 / 摄像头 / 机械臂）
+ * demo/main.c —— PC 端联调用示例
  *
  * 用法：./arm_server_demo [port] [image_file]
  *   port        监听端口，默认 7777
@@ -18,7 +18,7 @@
 
 #define DEFAULT_PORT 7777
 
-/* PC 上没有实训串口库 libserial.a，这里用打印代替，验证“收到多少字节就转发多少字节” */
+/* PC 上没有串口库 libserial.a，这里用打印代替，验证“收到多少字节就转发多少字节” */
 int serial_send_exact_nbytes(int fd, unsigned char *buf, int count)
 {
     printf("[mock serial fd=%d] send %d bytes: %.*s\n", fd, count, count, (const char *)buf);
