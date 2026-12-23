@@ -1,10 +1,10 @@
 # FS4412 机械臂 Logo 识别与分类 · 通信模块（服务端 TCP + Qt 客户端）
 
-校外实训（7 天 · 团队项目）· 本人负责 **服务器与客户端通信** · 2026.06
+校外实训 本人负责 服务器与客户端通信 2026.06
 
 团队项目整体为 C/S 架构：FS4412（Cortex-A9）开发板作为服务端，用 V4L2 采集摄像头图像，经 TCP 推送给 Qt 上位机；上位机调用百度 AI 图像分类（Logo）识别品牌，按结果生成多自由度机械臂的舵机动作序列，再经 TCP 下发回开发板，由开发板通过串口转发给机械臂控制器。
 
-**本仓库只包含本人负责的通信部分**，并把两端通信层抽取为可独立运行的模块 + PC 端演示程序；摄像头采集、百度 AI 识别、Qt 界面、机械臂动作序列等队友模块未包含。
+本仓库只包含本人负责的通信部分，摄像头采集、百度 AI 识别、Qt 界面、机械臂动作序列等队友模块未包含。
 
 ## 通信协议
 
@@ -18,7 +18,7 @@
 
 ```
 11 00 00 00  7B 23 30 30 35 50 31 38 30 30 54 33 30 30 30 21 7D
-|-- 17 --|   {  #  0  0  5  P  1  8  0  0  T  3  0  0  0  !  }
+ {  #  0  0  5  P  1  8  0  0  T  3  0  0  0  !  }
 ```
 
 ## 我做了什么
@@ -58,15 +58,10 @@ qmake && make                          # Qt 5/6，需要 Qt Network 模块
 
 服务端终端会打印 `recv cmd (17 bytes)` 和 `[mock serial] send 17 bytes`。
 
-**交叉编译到 FS4412 开发板**
+**交叉编译到 FS4412 开发板（A9开发板）**
 
 ```bash
 arm-none-linux-gnueabi-gcc net_link.c main.c -lpthread -L. -lserial -o arm_server
 ```
 
-开发板上的 `main.c` 只需：调用 `net_accept_client(7777)` 得到 `connfd`；摄像头线程每采集一帧就调用 `net_send_frame(connfd, jpg, len)`；启动 `pthread_create(..., net_cmd_forward_loop, &ctx)`，其中 `ctx.arm_fd` 为 `serial_init("/dev/ttyUSB0", 115200)` 的返回值（`< 3` 时 `dup()`）。`libserial.a` 与 V4L2 采集代码为实训提供 / 队友实现，未随仓库分发。
-
-## 说明
-
-- 百度 AI 的 API Key / Secret Key 属于敏感信息，本仓库不包含，也不要提交到公开仓库；
-- 该仓库是团队实训中个人负责模块的整理版，`demo` 下的模拟程序是整理时新增的 PC 联调入口，不改变开发板上实际使用的协议与逻辑。
+开发板上的 `main.c` 只需：调用 `net_accept_client(7777)` 得到 `connfd`；摄像头线程每采集一帧就调用 `net_send_frame(connfd, jpg, len)`；启动 `pthread_create(..., net_cmd_forward_loop, &ctx)`，其中 `ctx.arm_fd` 为 `serial_init("/dev/ttyUSB0", 115200)` 的返回值（`< 3` 时 `dup()`）。`libserial.a` 与 V4L2 采集代码为队友实现。
