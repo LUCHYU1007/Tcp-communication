@@ -1,13 +1,11 @@
 /*
  * net_link.h —— FS4412 机械臂 Logo 识别与分类项目 · 服务端 TCP 通信模块
  *
- * 校外实训（7 天，团队项目）个人负责部分：
+ * 校外实训 个人负责部分：
  *   1. TCP 服务端搭建：socket / setsockopt(SO_REUSEADDR) / bind / listen / accept
  *   2. 处理 TCP 粘包与半包的循环读写 myread / mywrite
  *   3. 图像下行帧：4 字节小端长度 + JPEG 数据
  *   4. 指令上行帧：4 字节小端长度 + 舵机指令字符串，按原始长度一次转发到机械臂串口
- *
- * 说明：摄像头 V4L2 采集与串口驱动库为团队其他成员 / 实训提供，不包含在本仓库。
  */
 #ifndef NET_LINK_H
 #define NET_LINK_H
